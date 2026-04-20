@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConnectSphere - Redirecting...</title>
+    <script>
+        // Check if user is already logged in
+        (function() {
+            function getSession() {
+                const s = sessionStorage.getItem('cf_session') || localStorage.getItem('cf_session');
+                return s ? JSON.parse(s) : null;
+            }
+            
+            const session = getSession();
+            if (session) {
+                window.location.href = 'home.html';
+            } else {
+                window.location.href = 'login.html';
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div style="display: flex; align-items: center; justify-content: center; height: 100vh; font-family: system-ui, -apple-system, sans-serif;">
+        <p>Redirecting...</p>
+    </div>
+</body>
+</html>

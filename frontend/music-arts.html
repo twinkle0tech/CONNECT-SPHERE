@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music & Arts - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet"> 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectForum</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                        <a href="index.html#categories" class="border-b-2 border-primary text-gray-900 px-1 pt-1 text-sm font-medium">Categories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Music & Arts</h1>
+                <p class="text-xl mb-8">Share your creative works and projects</p>
+                <div class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                    <span class="text-sm font-semibold">Threads: 25.2K</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Featured Topics -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Popular Music & Arts Topics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Topic Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-music text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Music Production</h3>
+                            <p class="text-sm text-gray-500">8.5K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your tracks, get feedback on your mixes, discuss DAWs, plugins, and production techniques. Connect with fellow producers.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.8K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 6.2K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-palette text-pink-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Digital Art</h3>
+                            <p class="text-sm text-gray-500">6.3K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Showcase your digital artwork, discuss techniques, tools like Photoshop, Procreate, and share your creative process with the community.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.2K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 4.5K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-guitar text-red-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Songwriting & Lyrics</h3>
+                            <p class="text-sm text-gray-500">4.7K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your original songs, get feedback on lyrics, discuss songwriting techniques, chord progressions, and storytelling in music.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 890 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 3.1K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 4 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-camera text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Photography</h3>
+                            <p class="text-sm text-gray-500">5.2K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your photos, discuss camera gear, editing techniques, composition, and get constructive feedback on your work.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.1K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 3.8K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 5 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-pencil-alt text-yellow-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Illustration & Drawing</h3>
+                            <p class="text-sm text-gray-500">3.9K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Traditional and digital illustration, sketching techniques, character design, and portfolio reviews.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 720 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 2.9K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 6 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-video text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Video & Film</h3>
+                            <p class="text-sm text-gray-500">2.8K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your short films, music videos, discuss editing software, cinematography, and storytelling through video.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 540 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 2.1K members
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Discussions -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Recent Discussions</h2>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-purple-500">MH</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Mister Hikki</span>
+                                    <span class="text-xs text-gray-500 ml-2">3 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">The Secret Behind Creating a Good Original Song</h3>
+                            <p class="text-gray-600 mb-3">After years of songwriting, I've discovered some key principles that make a song truly memorable. Let me share my process and hear your thoughts...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 67 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 2.1k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 134 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-pink-500">AL</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Alex Lee</span>
+                                    <span class="text-xs text-gray-500 ml-2">6 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Best Free DAWs for Beginners in 2024</h3>
+                            <p class="text-gray-600 mb-3">Starting your music production journey? Here's a comprehensive guide to the best free digital audio workstations available...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 45 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 1.5k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 98 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-blue-500">CP</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Chris Parker</span>
+                                    <span class="text-xs text-gray-500 ml-2">1 day ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Portfolio Review: My Latest Digital Art Series</h3>
+                            <p class="text-gray-600 mb-3">I've been working on a cyberpunk-inspired art series. Would love to get feedback on composition, color choices, and overall impact...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 32 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 890 views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 56 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400">© 2024 ConnectForum. All rights reserved.</p>
+                <a href="index.html" class="text-primary hover:text-blue-400 mt-4 inline-block">← Back to Home</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scritp.js"></script>
+</body>
+</html>
+

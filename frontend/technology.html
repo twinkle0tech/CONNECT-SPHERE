@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet"> 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectForum</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                        <a href="index.html#categories" class="border-b-2 border-primary text-gray-900 px-1 pt-1 text-sm font-medium">Categories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Technology</h1>
+                <p class="text-xl mb-8">Discussions about code, tools and infrastructure</p>
+                <div class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                    <span class="text-sm font-semibold">Threads: 39.8K</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Featured Topics -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Popular Technology Topics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Topic Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-code text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Web Development</h3>
+                            <p class="text-sm text-gray-500">12.5K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Discuss modern web frameworks, best practices, and development tools. Share your projects and get feedback from the community.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 2.3K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 8.9K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-server text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Cloud & DevOps</h3>
+                            <p class="text-sm text-gray-500">8.2K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Explore cloud platforms, containerization, CI/CD pipelines, and infrastructure as code. Learn from DevOps experts.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.5K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 5.2K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">AI & Machine Learning</h3>
+                            <p class="text-sm text-gray-500">15.3K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Dive into artificial intelligence, neural networks, data science, and ML frameworks. Share research and practical applications.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 3.1K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 12.4K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 4 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Cybersecurity</h3>
+                            <p class="text-sm text-gray-500">6.7K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Discuss security best practices, vulnerabilities, ethical hacking, and protecting systems from threats.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 890 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 4.1K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 5 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-yellow-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Mobile Development</h3>
+                            <p class="text-sm text-gray-500">9.8K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">iOS, Android, React Native, Flutter - discuss mobile app development, UI/UX, and platform-specific challenges.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.8K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 6.7K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 6 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-database text-indigo-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Databases & Data</h3>
+                            <p class="text-sm text-gray-500">7.4K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">SQL, NoSQL, data modeling, query optimization, and database administration discussions.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.2K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 5.5K members
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Discussions -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Recent Discussions</h2>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-blue-500">JD</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">John Doe</span>
+                                    <span class="text-xs text-gray-500 ml-2">2 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Getting Started with React 18 - Best Practices</h3>
+                            <p class="text-gray-600 mb-3">I've been exploring the new features in React 18 and wanted to share some best practices for concurrent rendering and automatic batching...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 42 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 1.2k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 89 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-green-500">SG</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Sarah Green</span>
+                                    <span class="text-xs text-gray-500 ml-2">5 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Docker vs Kubernetes: When to Use What?</h3>
+                            <p class="text-gray-600 mb-3">I'm building a microservices architecture and need advice on container orchestration. What are the key differences and use cases?</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 28 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 890 views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 67 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-purple-500">MJ</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Mike Johnson</span>
+                                    <span class="text-xs text-gray-500 ml-2">1 day ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Building RESTful APIs with Node.js and Express</h3>
+                            <p class="text-gray-600 mb-3">Complete guide to creating scalable REST APIs. Covering authentication, validation, error handling, and best practices...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 15 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 456 views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 23 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400">© 2024 ConnectForum. All rights reserved.</p>
+                <a href="index.html" class="text-primary hover:text-blue-400 mt-4 inline-block">← Back to Home</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scritp.js"></script>
+</body>
+</html>
+

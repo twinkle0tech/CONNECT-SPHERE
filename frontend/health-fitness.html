@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health & Fitness - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet"> 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectForum</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                        <a href="index.html#categories" class="border-b-2 border-primary text-gray-900 px-1 pt-1 text-sm font-medium">Categories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="bg-gradient-to-r from-teal-500 to-cyan-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Health & Fitness</h1>
+                <p class="text-xl mb-8">Wellness tips and fitness journeys</p>
+                <div class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                    <span class="text-sm font-semibold">Threads: 18.7K</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Featured Topics -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Popular Health & Fitness Topics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Topic Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-dumbbell text-red-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Strength Training</h3>
+                            <p class="text-sm text-gray-500">6.2K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share workout routines, lifting techniques, progressive overload strategies, and get advice on building muscle and strength.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.3K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 4.8K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-running text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Cardio & Endurance</h3>
+                            <p class="text-sm text-gray-500">4.5K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Running, cycling, swimming, HIIT workouts. Share training plans, race experiences, and endurance building tips.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 920 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 3.4K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-apple-alt text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Nutrition & Diet</h3>
+                            <p class="text-sm text-gray-500">5.8K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Meal planning, macro tracking, healthy recipes, dietary strategies for different fitness goals, and nutrition science.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.1K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 4.2K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 4 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-spa text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Yoga & Flexibility</h3>
+                            <p class="text-sm text-gray-500">2.9K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Yoga practices, stretching routines, mobility work, mindfulness, and improving flexibility for overall wellness.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 580 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 2.1K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 5 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-heartbeat text-yellow-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Mental Health & Wellness</h3>
+                            <p class="text-sm text-gray-500">3.7K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Stress management, meditation, sleep optimization, work-life balance, and maintaining mental well-being alongside physical fitness.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 750 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 2.8K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 6 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-trophy text-orange-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Fitness Journeys</h3>
+                            <p class="text-sm text-gray-500">4.1K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Share your transformation stories, progress updates, before/after photos, and get motivation from the community.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 850 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 3.2K members
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Discussions -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Recent Discussions</h2>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-green-500">SG</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Sarah Green</span>
+                                    <span class="text-xs text-gray-500 ml-2">3 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Best Workout Routines for Beginners</h3>
+                            <p class="text-gray-600 mb-3">Starting your fitness journey can be overwhelming. Here's a comprehensive guide to help beginners get started with safe and effective workout routines...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 28 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 890 views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 67 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-blue-500">JD</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">John Doe</span>
+                                    <span class="text-xs text-gray-500 ml-2">7 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Meal Prep Sunday: Quick & Healthy Recipes</h3>
+                            <p class="text-gray-600 mb-3">Share your favorite meal prep recipes that are both nutritious and easy to prepare. Looking for high-protein options for muscle building...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 45 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 1.2k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 92 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-purple-500">MJ</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Maria Johnson</span>
+                                    <span class="text-xs text-gray-500 ml-2">1 day ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">6-Month Transformation Journey - Progress Update</h3>
+                            <p class="text-gray-600 mb-3">Started my fitness journey 6 months ago. Lost 30 pounds and gained significant strength. Here's what worked for me and what I learned along the way...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 67 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 2.3k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 145 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400">© 2024 ConnectForum. All rights reserved.</p>
+                <a href="index.html" class="text-primary hover:text-blue-400 mt-4 inline-block">← Back to Home</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scritp.js"></script>
+</body>
+</html>
+

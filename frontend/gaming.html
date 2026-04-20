@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaming - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet"> 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectForum</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                        <a href="index.html#categories" class="border-b-2 border-primary text-gray-900 px-1 pt-1 text-sm font-medium">Categories</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Category Header -->
+    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Gaming</h1>
+                <p class="text-xl mb-8">Talk about games, streaming, and more</p>
+                <div class="inline-block bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+                    <span class="text-sm font-semibold">Threads: 13K | Posts: 4.5K</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Featured Topics -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Popular Gaming Topics</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Topic Card 1 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-gamepad text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">PC Gaming</h3>
+                            <p class="text-sm text-gray-500">5.2K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Discuss PC builds, hardware recommendations, game reviews, mods, and everything related to PC gaming culture.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 1.1K active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 4.2K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 2 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-tv text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Console Gaming</h3>
+                            <p class="text-sm text-gray-500">4.8K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">PS5, Xbox Series X/S, Nintendo Switch discussions. Exclusive games, console comparisons, and gaming news.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 980 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 3.7K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 3 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-video text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Game Streaming</h3>
+                            <p class="text-sm text-gray-500">2.1K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Twitch, YouTube Gaming, streaming setups, tips for growing your channel, and connecting with the streaming community.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 450 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 1.8K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 4 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-users text-red-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Multiplayer & Esports</h3>
+                            <p class="text-sm text-gray-500">3.5K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Competitive gaming, esports tournaments, team strategies, and finding gaming partners for your favorite multiplayer games.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 720 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 2.9K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 5 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-mobile-alt text-yellow-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Mobile Gaming</h3>
+                            <p class="text-sm text-gray-500">1.9K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">iOS and Android games, mobile gaming strategies, reviews, and discussions about the mobile gaming industry.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 380 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 1.5K members
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Topic Card 6 -->
+                <div class="bg-white rounded-lg shadow-sm p-6 hover:shadow-lg transition duration-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-cog text-indigo-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Game Development</h3>
+                            <p class="text-sm text-gray-500">1.4K threads</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Unity, Unreal Engine, game design, programming, art assets, and sharing your indie game projects.</p>
+                    <div class="flex items-center text-sm text-gray-500">
+                        <span class="flex items-center mr-4">
+                            <i class="fas fa-comments mr-1"></i> 290 active
+                        </span>
+                        <span class="flex items-center">
+                            <i class="fas fa-users mr-1"></i> 1.1K members
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Discussions -->
+        <div class="mb-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">Recent Discussions</h2>
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-blue-500">AL</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Alex Lee</span>
+                                    <span class="text-xs text-gray-500 ml-2">1 hour ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Best PC Builds for 2024 Gaming</h3>
+                            <p class="text-gray-600 mb-3">Updated recommendations for gaming builds considering the latest GPU releases and CPU options. Budget to high-end builds included...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 67 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 2.1k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 134 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-b border-gray-200 p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-green-500">SG</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Sam Garcia</span>
+                                    <span class="text-xs text-gray-500 ml-2">4 hours ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Elden Ring DLC Discussion - No Spoilers!</h3>
+                            <p class="text-gray-600 mb-3">Just finished the new DLC and want to discuss builds, strategies, and lore theories. Please keep it spoiler-free for those still playing...</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 89 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 1.8k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 156 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 hover:bg-gray-50 transition duration-150">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center mb-2">
+                                <div class="user-avatar bg-purple-500">MJ</div>
+                                <div class="ml-3">
+                                    <span class="text-sm font-medium text-gray-900">Mike Johnson</span>
+                                    <span class="text-xs text-gray-500 ml-2">1 day ago</span>
+                                </div>
+                            </div>
+                            <h3 class="text-lg font-semibold text-gray-900 mb-2">Starting a Gaming Channel - Tips Needed</h3>
+                            <p class="text-gray-600 mb-3">I'm planning to start streaming on Twitch. What equipment do I need? Any tips for growing an audience and engaging with viewers?</p>
+                            <div class="flex items-center space-x-4 text-sm text-gray-500">
+                                <span class="flex items-center">
+                                    <i class="fas fa-comments mr-1"></i> 42 replies
+                                </span>
+                                <span class="flex items-center">
+                                    <i class="fas fa-eye mr-1"></i> 1.2k views
+                                </span>
+                                <span class="flex items-center text-green-600">
+                                    <i class="fas fa-arrow-up mr-1"></i> 78 votes
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p class="text-gray-400">© 2024 ConnectForum. All rights reserved.</p>
+                <a href="index.html" class="text-primary hover:text-blue-400 mt-4 inline-block">← Back to Home</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scritp.js"></script>
+</body>
+</html>
+

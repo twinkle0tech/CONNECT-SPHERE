@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Communities - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="style.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .community-card {
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .community-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+    </style>
+    <script>
+        // Authentication check
+        (function() {
+            function checkAuth() {
+                let session;
+                if (typeof window.getSession === 'function') {
+                    session = window.getSession();
+                } else {
+                    const s = sessionStorage.getItem('cf_session') || localStorage.getItem('cf_session');
+                    session = s ? JSON.parse(s) : null;
+                }
+                
+                if (!session) {
+                    window.location.href = 'login.html';
+                }
+            }
+            checkAuth();
+            window.addEventListener('load', checkAuth);
+        })();
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="home.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectSphere</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="home.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                        <a href="communities.html" class="border-b-2 border-primary text-gray-900 px-1 pt-1 text-sm font-medium">Communities</a>
+                        <a href="profile.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Profile</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="home.html" class="text-gray-600 hover:text-gray-900">
+                        <i class="fas fa-home text-xl"></i>
+                    </a>
+                    <div id="userMenu" class="relative">
+                        <button id="userBtn" class="flex items-center space-x-2 focus:outline-none" onclick="toggleUserDropdown()">
+                            <div id="userAvatar" class="w-10 h-10 bg-gray-400 text-white rounded-full flex items-center justify-center font-semibold">U</div>
+                        </button>
+                        <div id="userDropdown" class="absolute right-0 mt-2 w-44 bg-white rounded-md shadow-lg py-2 hidden z-50">
+                            <div class="px-4 py-2 text-sm text-gray-700">Welcome, <span id="dropdownName" class="font-semibold"></span></div>
+                            <div class="border-t my-1"></div>
+                            <a href="profile.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">My Profile</a>
+                            <button onclick="logout()" class="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header with Create Button -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Communities</h1>
+                <p class="text-gray-600 mt-2">Discover and join communities to discuss topics you love</p>
+            </div>
+            <button onclick="openCreateCommunityModal()" class="bg-gradient-to-r from-primary to-accent text-white px-6 py-3 rounded-lg hover:opacity-90 transition duration-200 flex items-center gap-2">
+                <i class="fas fa-plus"></i>
+                <span>Create Community</span>
+            </button>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="mb-6 flex flex-col sm:flex-row gap-4">
+            <div class="flex-1 relative">
+                <input type="text" id="searchInput" placeholder="Search communities..." 
+                    class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+            <select id="filterSelect" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                <option value="all">All Communities</option>
+                <option value="joined">My Communities</option>
+                <option value="created">Created by Me</option>
+            </select>
+        </div>
+
+        <!-- Communities Grid -->
+        <div id="communitiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Communities will be loaded here -->
+        </div>
+
+        <div id="noCommunities" class="text-center py-12 hidden">
+            <i class="fas fa-users text-6xl text-gray-300 mb-4"></i>
+            <p class="text-gray-500 text-lg">No communities found</p>
+            <p class="text-gray-400 text-sm mt-2">Be the first to create a community!</p>
+        </div>
+    </div>
+
+    <!-- Create Community Modal -->
+    <div id="createCommunityModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+        <div class="bg-white rounded-lg w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-gray-900">Create Community</h3>
+                <button onclick="closeCreateCommunityModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="createCommunityForm" class="space-y-4">
+                <div id="communityError" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm"></div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Community Name *</label>
+                    <input id="communityName" type="text" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" 
+                        placeholder="e.g., JavaScript Developers"
+                        required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Description *</label>
+                    <textarea id="communityDescription" rows="4" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary" 
+                        placeholder="Describe what your community is about..."
+                        required></textarea>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                    <select id="communityCategory" 
+                        class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                        <option value="technology">Technology</option>
+                        <option value="music">Music & Arts</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="health">Health & Fitness</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+                
+                <div class="flex items-center">
+                    <input id="communityPrivate" type="checkbox" class="rounded border-gray-300 text-primary focus:ring-primary">
+                    <label for="communityPrivate" class="ml-2 text-sm text-gray-700">Private (requires approval to join)</label>
+                </div>
+                
+                <div class="flex justify-end space-x-3 pt-4">
+                    <button type="button" onclick="closeCreateCommunityModal()" 
+                        class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button type="submit" 
+                        class="px-6 py-2 bg-primary text-white rounded-lg hover:bg-blue-700">
+                        Create Community
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scritp.js"></script>
+    <script>
+        let currentUser = null;
+        let allCommunities = [];
+        let userCommunities = [];
+
+        function initCommunities() {
+            currentUser = getSession();
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            updateUserInfo();
+            loadCommunities();
+            setupEventListeners();
+        }
+
+        function updateUserInfo() {
+            const name = currentUser.name || 'User';
+            const initials = name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+            document.getElementById('userAvatar').textContent = initials;
+            document.getElementById('dropdownName').textContent = name;
+        }
+
+        function loadCommunities() {
+            try {
+                allCommunities = JSON.parse(localStorage.getItem('cf_communities') || '[]');
+                
+                // Initialize with some default communities if empty
+                if (allCommunities.length === 0) {
+                    allCommunities = [
+                        {
+                            id: 'tech-1',
+                            name: 'JavaScript Developers',
+                            description: 'A community for JavaScript developers to share knowledge and discuss best practices',
+                            category: 'technology',
+                            creator: 'system',
+                            creatorEmail: 'system@connectsphere.com',
+                            members: [],
+                            isPrivate: false,
+                            createdAt: new Date().toISOString(),
+                            postCount: 0
+                        },
+                        {
+                            id: 'music-1',
+                            name: 'Music Producers',
+                            description: 'Share your music, get feedback, and connect with other producers',
+                            category: 'music',
+                            creator: 'system',
+                            creatorEmail: 'system@connectsphere.com',
+                            members: [],
+                            isPrivate: false,
+                            createdAt: new Date().toISOString(),
+                            postCount: 0
+                        }
+                    ];
+                    localStorage.setItem('cf_communities', JSON.stringify(allCommunities));
+                }
+
+                // Get user's communities
+                userCommunities = allCommunities.filter(comm => 
+                    comm.members && comm.members.includes(currentUser.email) ||
+                    comm.creatorEmail === currentUser.email
+                );
+
+                displayCommunities();
+            } catch (e) {
+                console.error('Error loading communities:', e);
+                allCommunities = [];
+            }
+        }
+
+        function displayCommunities(filter = 'all') {
+            const grid = document.getElementById('communitiesGrid');
+            const noCommunities = document.getElementById('noCommunities');
+            
+            let filtered = allCommunities;
+
+            if (filter === 'joined') {
+                filtered = userCommunities;
+            } else if (filter === 'created') {
+                filtered = allCommunities.filter(comm => comm.creatorEmail === currentUser.email);
+            }
+
+            // Apply search filter
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(comm => 
+                    comm.name.toLowerCase().includes(searchTerm) ||
+                    comm.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                noCommunities.classList.remove('hidden');
+                return;
+            }
+
+            noCommunities.classList.add('hidden');
+            grid.innerHTML = filtered.map(community => {
+                const isMember = community.members && community.members.includes(currentUser.email);
+                const isCreator = community.creatorEmail === currentUser.email;
+                const memberCount = (community.members || []).length;
+                const categoryColors = {
+                    'technology': 'bg-blue-100 text-blue-700',
+                    'music': 'bg-purple-100 text-purple-700',
+                    'gaming': 'bg-green-100 text-green-700',
+                    'health': 'bg-red-100 text-red-700',
+                    'general': 'bg-gray-100 text-gray-700'
+                };
+                const categoryColor = categoryColors[community.category] || categoryColors['general'];
+
+                return `
+                    <div class="community-card bg-white rounded-lg shadow-md p-6">
+                        <div class="flex items-start justify-between mb-4">
+                            <div class="flex-1">
+                                <h3 class="text-xl font-bold text-gray-900 mb-2">${community.name}</h3>
+                                <span class="inline-block px-2 py-1 text-xs rounded-full ${categoryColor} mb-2">
+                                    ${community.category}
+                                </span>
+                                ${community.isPrivate ? '<span class="ml-2 text-xs text-gray-500"><i class="fas fa-lock"></i> Private</span>' : ''}
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 text-sm mb-4 line-clamp-2">${community.description}</p>
+                        
+                        <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                            <span><i class="fas fa-users mr-1"></i>${memberCount} members</span>
+                            <span><i class="fas fa-file-alt mr-1"></i>${community.postCount || 0} posts</span>
+                        </div>
+                        
+                        <div class="flex gap-2">
+                            ${isCreator ? 
+                                `<a href="community.html?id=${community.id}" class="flex-1 text-center px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-700">
+                                    <i class="fas fa-cog mr-1"></i>Manage
+                                </a>` :
+                                isMember ?
+                                `<a href="community.html?id=${community.id}" class="flex-1 text-center px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600">
+                                    <i class="fas fa-check mr-1"></i>Joined
+                                </a>` :
+                                `<button onclick="requestJoin('${community.id}')" class="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-blue-700">
+                                    ${community.isPrivate ? '<i class="fas fa-user-plus mr-1"></i>Request Join' : '<i class="fas fa-plus mr-1"></i>Join'}
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function requestJoin(communityId) {
+            const community = allCommunities.find(c => c.id === communityId);
+            if (!community) return;
+
+            if (community.members && community.members.includes(currentUser.email)) {
+                alert('You are already a member of this community!');
+                return;
+            }
+
+            if (community.isPrivate) {
+                // Send join request
+                const joinRequests = JSON.parse(localStorage.getItem('cf_join_requests') || '[]');
+                
+                // Check if request already exists
+                const existingRequest = joinRequests.find(req => 
+                    req.communityId === communityId && 
+                    req.userEmail === currentUser.email &&
+                    req.status === 'pending'
+                );
+
+                if (existingRequest) {
+                    alert('You have already sent a join request to this community.');
+                    return;
+                }
+
+                const request = {
+                    id: Date.now().toString(),
+                    communityId: communityId,
+                    communityName: community.name,
+                    userEmail: currentUser.email,
+                    userName: currentUser.name,
+                    status: 'pending',
+                    createdAt: new Date().toISOString()
+                };
+
+                joinRequests.push(request);
+                localStorage.setItem('cf_join_requests', JSON.stringify(joinRequests));
+
+                // Create notification for community creator
+                createJoinRequestNotification(community.creatorEmail, request);
+
+                alert('Join request sent! The community creator will be notified.');
+            } else {
+                // Direct join for public communities
+                if (!community.members) community.members = [];
+                if (!community.members.includes(currentUser.email)) {
+                    community.members.push(currentUser.email);
+                    localStorage.setItem('cf_communities', JSON.stringify(allCommunities));
+                    loadCommunities();
+                    alert('Successfully joined the community!');
+                }
+            }
+        }
+
+        function createJoinRequestNotification(creatorEmail, request) {
+            const notifications = JSON.parse(localStorage.getItem('cf_notifications') || '[]');
+            
+            const notification = {
+                id: Date.now().toString(),
+                type: 'join_request',
+                recipientEmail: creatorEmail,
+                title: 'New Join Request',
+                message: `${request.userName} wants to join "${request.communityName}"`,
+                data: request,
+                read: false,
+                createdAt: new Date().toISOString()
+            };
+
+            notifications.unshift(notification);
+            localStorage.setItem('cf_notifications', JSON.stringify(notifications));
+        }
+
+        function openCreateCommunityModal() {
+            document.getElementById('createCommunityModal').classList.remove('hidden');
+        }
+
+        function closeCreateCommunityModal() {
+            document.getElementById('createCommunityModal').classList.add('hidden');
+            document.getElementById('createCommunityForm').reset();
+            document.getElementById('communityError').classList.add('hidden');
+        }
+
+        function setupEventListeners() {
+            // Create community form
+            document.getElementById('createCommunityForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const errorDiv = document.getElementById('communityError');
+                errorDiv.classList.add('hidden');
+
+                const name = document.getElementById('communityName').value.trim();
+                const description = document.getElementById('communityDescription').value.trim();
+                const category = document.getElementById('communityCategory').value;
+                const isPrivate = document.getElementById('communityPrivate').checked;
+
+                if (!name || !description) {
+                    errorDiv.textContent = 'Please fill in all required fields';
+                    errorDiv.classList.remove('hidden');
+                    return;
+                }
+
+                // Check if community name already exists
+                const nameExists = allCommunities.some(c => 
+                    c.name.toLowerCase() === name.toLowerCase()
+                );
+
+                if (nameExists) {
+                    errorDiv.textContent = 'A community with this name already exists';
+                    errorDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const community = {
+                    id: 'comm-' + Date.now(),
+                    name: name,
+                    description: description,
+                    category: category,
+                    creator: currentUser.name,
+                    creatorEmail: currentUser.email,
+                    members: [currentUser.email], // Creator is automatically a member
+                    isPrivate: isPrivate,
+                    createdAt: new Date().toISOString(),
+                    postCount: 0
+                };
+
+                allCommunities.push(community);
+                localStorage.setItem('cf_communities', JSON.stringify(allCommunities));
+                
+                closeCreateCommunityModal();
+                loadCommunities();
+                
+                alert('Community created successfully!');
+            });
+
+            // Search and filter
+            document.getElementById('searchInput').addEventListener('input', function() {
+                const filter = document.getElementById('filterSelect').value;
+                displayCommunities(filter);
+            });
+
+            document.getElementById('filterSelect').addEventListener('change', function() {
+                displayCommunities(this.value);
+            });
+
+            // Close modal on backdrop click
+            document.getElementById('createCommunityModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeCreateCommunityModal();
+                }
+            });
+        }
+
+        function toggleUserDropdown() {
+            const dd = document.getElementById('userDropdown');
+            if (dd) dd.classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', function(event) {
+            const userBtn = document.getElementById('userBtn');
+            const dropdown = document.getElementById('userDropdown');
+            if (userBtn && dropdown && !userBtn.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', initCommunities);
+    </script>
+</body>
+</html>

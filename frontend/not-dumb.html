@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to ensure that you are not dumb? - ConnectSphere</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="style.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        accent: '#f59e0b',
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .post-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .comment-section {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .comment-section::-webkit-scrollbar {
+            width: 6px;
+        }
+        .comment-section::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .comment-section::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .comment-section::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .reaction-btn {
+            transition: transform 0.2s;
+        }
+        .reaction-btn:hover {
+            transform: scale(1.1);
+        }
+        .reaction-btn.active {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <a href="index.html" class="flex items-center">
+                            <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <span class="ml-3 text-xl font-bold text-gray-900">ConnectForum</span>
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:space-x-8">
+                        <a href="index.html" class="border-b-2 border-transparent hover:border-gray-300 text-gray-500 hover:text-gray-700 px-1 pt-1 text-sm font-medium">Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-gradient-to-r from-green-600 to-teal-600 text-white py-8">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">How to ensure that you are not dumb?</h1>
+            <p class="text-lg opacity-90">Share your learning strategies and growth mindset tips</p>
+        </div>
+    </div>
+
+    <!-- Posts Feed -->
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="space-y-8">
+            <!-- Post 1 -->
+            <div class="post-container bg-white rounded-lg shadow-md overflow-hidden">
+                <!-- Post Header -->
+                <div class="flex items-center px-4 py-3 border-b">
+                    <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-teal-500 rounded-full flex items-center justify-center text-white font-bold">
+                        MJ
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="font-semibold text-gray-900">misteru_juned</p>
+                        <p class="text-xs text-gray-500">@misteru_juned</p>
+                    </div>
+                    <span class="text-xs text-gray-500">5 hours ago</span>
+                </div>
+
+                <!-- Post Image -->
+                <div class="w-full">
+                    <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?q=80&w=800&auto=format&fit=crop" alt="Post image" class="w-full h-auto object-cover">
+                </div>
+
+                <!-- Post Actions -->
+                <div class="px-4 py-3 border-b">
+                    <div class="flex items-center space-x-4">
+                        <button class="reaction-btn active" onclick="toggleReaction(this, 'post1')">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                        <button class="reaction-btn" onclick="toggleCommentSection('post1')">
+                            <i class="far fa-comment text-xl"></i>
+                        </button>
+                        <button class="reaction-btn">
+                            <i class="far fa-share-square text-xl"></i>
+                        </button>
+                        <div class="ml-auto">
+                            <button class="reaction-btn">
+                                <i class="far fa-bookmark text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="font-semibold text-gray-900"><span id="likes-post1">278</span> likes</p>
+                    </div>
+                </div>
+
+                <!-- Post Caption -->
+                <div class="px-4 py-2">
+                    <p class="text-gray-900">
+                        <span class="font-semibold">misteru_juned</span> 
+                        <span class="text-gray-700">The key is continuous learning! Read books, ask questions, admit when you don't know something, and surround yourself with people smarter than you. Intelligence isn't fixed - it's a muscle you can train. What's your learning routine? #GrowthMindset #LifelongLearning #SelfImprovement</span>
+                    </p>
+                </div>
+
+                <!-- Comments Section -->
+                <div id="comments-post1" class="comment-section px-4 py-2 border-t">
+                    <div class="space-y-3">
+                        <!-- Comment 1 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                JD
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">John Doe</span>
+                                    <span class="text-gray-700">@john_doe</span>
+                                    <span class="text-gray-600"> I read 30 minutes every morning. It's amazing how much you can learn in just a year!</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>4h</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                SG
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">Sarah Green</span>
+                                    <span class="text-gray-700">@sarah_green</span>
+                                    <span class="text-gray-600"> Podcasts during commute + audiobooks = game changer! I've "read" so many more books this way.</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>3h</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 3 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-orange-500 to-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                AL
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">Alex Lee</span>
+                                    <span class="text-gray-700">@alex_lee</span>
+                                    <span class="text-gray-600"> The best thing I did was join a book club. Discussing ideas with others helps you understand things deeper.</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>2h</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Comment -->
+                <div class="px-4 py-3 border-t">
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="comment-input-post1" placeholder="Add a comment..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                        <button onclick="addComment('post1')" class="text-primary font-semibold hover:text-blue-700">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post-container bg-white rounded-lg shadow-md overflow-hidden">
+                <!-- Post Header -->
+                <div class="flex items-center px-4 py-3 border-b">
+                    <div class="w-10 h-10 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                        CP
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="font-semibold text-gray-900">Chris Parker</p>
+                        <p class="text-xs text-gray-500">@chris_parker</p>
+                    </div>
+                    <span class="text-xs text-gray-500">9 hours ago</span>
+                </div>
+
+                <!-- Post Image -->
+                <div class="w-full">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=800&auto=format&fit=crop" alt="Post image" class="w-full h-auto object-cover">
+                </div>
+
+                <!-- Post Actions -->
+                <div class="px-4 py-3 border-b">
+                    <div class="flex items-center space-x-4">
+                        <button class="reaction-btn" onclick="toggleReaction(this, 'post2')">
+                            <i class="far fa-heart text-xl"></i>
+                        </button>
+                        <button class="reaction-btn" onclick="toggleCommentSection('post2')">
+                            <i class="far fa-comment text-xl"></i>
+                        </button>
+                        <button class="reaction-btn">
+                            <i class="far fa-share-square text-xl"></i>
+                        </button>
+                        <div class="ml-auto">
+                            <button class="reaction-btn">
+                                <i class="far fa-bookmark text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="font-semibold text-gray-900"><span id="likes-post2">156</span> likes</p>
+                    </div>
+                </div>
+
+                <!-- Post Caption -->
+                <div class="px-4 py-2">
+                    <p class="text-gray-900">
+                        <span class="font-semibold">Chris Parker</span> 
+                        <span class="text-gray-700">Critical thinking is everything! Question everything, verify sources, and don't believe everything you read online. Also, learn from your mistakes - that's where real growth happens. #CriticalThinking #Wisdom</span>
+                    </p>
+                </div>
+
+                <!-- Comments Section -->
+                <div id="comments-post2" class="comment-section px-4 py-2 border-t">
+                    <div class="space-y-3">
+                        <!-- Comment 1 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                MJ
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">Maria Johnson</span>
+                                    <span class="text-gray-700">@maria_j</span>
+                                    <span class="text-gray-600"> Fact-checking is so important! I always verify before sharing anything.</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>8h</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                DL
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">David Lee</span>
+                                    <span class="text-gray-700">@david_lee</span>
+                                    <span class="text-gray-600"> Mistakes are just learning opportunities in disguise. Great perspective!</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>7h</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Comment -->
+                <div class="px-4 py-3 border-t">
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="comment-input-post2" placeholder="Add a comment..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                        <button onclick="addComment('post2')" class="text-primary font-semibold hover:text-blue-700">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 3 -->
+            <div class="post-container bg-white rounded-lg shadow-md overflow-hidden">
+                <!-- Post Header -->
+                <div class="flex items-center px-4 py-3 border-b">
+                    <div class="w-10 h-10 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                        EM
+                    </div>
+                    <div class="ml-3 flex-1">
+                        <p class="font-semibold text-gray-900">Emma Miller</p>
+                        <p class="text-xs text-gray-500">@emma_miller</p>
+                    </div>
+                    <span class="text-xs text-gray-500">2 days ago</span>
+                </div>
+
+                <!-- Post Image -->
+                <div class="w-full">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop" alt="Post image" class="w-full h-auto object-cover">
+                </div>
+
+                <!-- Post Actions -->
+                <div class="px-4 py-3 border-b">
+                    <div class="flex items-center space-x-4">
+                        <button class="reaction-btn active" onclick="toggleReaction(this, 'post3')">
+                            <i class="fas fa-heart text-xl"></i>
+                        </button>
+                        <button class="reaction-btn" onclick="toggleCommentSection('post3')">
+                            <i class="far fa-comment text-xl"></i>
+                        </button>
+                        <button class="reaction-btn">
+                            <i class="far fa-share-square text-xl"></i>
+                        </button>
+                        <div class="ml-auto">
+                            <button class="reaction-btn">
+                                <i class="far fa-bookmark text-xl"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-2">
+                        <p class="font-semibold text-gray-900"><span id="likes-post3">334</span> likes</p>
+                    </div>
+                </div>
+
+                <!-- Post Caption -->
+                <div class="px-4 py-2">
+                    <p class="text-gray-900">
+                        <span class="font-semibold">Emma Miller</span> 
+                        <span class="text-gray-700">Curiosity is the foundation of intelligence. Ask "why" and "how" constantly. Take online courses, watch educational videos, and most importantly - teach others what you learn. Teaching solidifies knowledge! #Curiosity #Education #KnowledgeSharing</span>
+                    </p>
+                </div>
+
+                <!-- Comments Section -->
+                <div id="comments-post3" class="comment-section px-4 py-2 border-t">
+                    <div class="space-y-3">
+                        <!-- Comment 1 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-pink-500 to-rose-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                RW
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">Ryan Wilson</span>
+                                    <span class="text-gray-700">@ryan_w</span>
+                                    <span class="text-gray-600"> The teaching part is so true! I started a YouTube channel explaining concepts and I learn so much more now.</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>2d</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Comment 2 -->
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 bg-gradient-to-r from-teal-500 to-cyan-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                                LT
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-sm">
+                                    <span class="font-semibold text-gray-900">Lisa Taylor</span>
+                                    <span class="text-gray-700">@lisa_t</span>
+                                    <span class="text-gray-600"> I love this! I've been using the Feynman technique - explaining things simply really helps you understand them better.</span>
+                                </p>
+                                <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                                    <span>1d</span>
+                                    <button class="hover:text-gray-700">Like</button>
+                                    <button class="hover:text-gray-700">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Comment -->
+                <div class="px-4 py-3 border-t">
+                    <div class="flex items-center space-x-2">
+                        <input type="text" id="comment-input-post3" placeholder="Add a comment..." class="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm">
+                        <button onclick="addComment('post3')" class="text-primary font-semibold hover:text-blue-700">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <a href="index.html" class="text-primary hover:text-blue-400 inline-block">← Back to Home</a>
+        </div>
+    </footer>
+
+    <script>
+        // Toggle like/reaction
+        function toggleReaction(btn, postId) {
+            const icon = btn.querySelector('i');
+            const likesElement = document.getElementById(`likes-${postId}`);
+            let currentLikes = parseInt(likesElement.textContent);
+            
+            if (btn.classList.contains('active')) {
+                btn.classList.remove('active');
+                icon.classList.remove('fas', 'fa-heart');
+                icon.classList.add('far', 'fa-heart');
+                currentLikes--;
+            } else {
+                btn.classList.add('active');
+                icon.classList.remove('far', 'fa-heart');
+                icon.classList.add('fas', 'fa-heart');
+                currentLikes++;
+            }
+            
+            likesElement.textContent = currentLikes;
+        }
+
+        // Toggle comment section visibility
+        function toggleCommentSection(postId) {
+            const commentSection = document.getElementById(`comments-${postId}`);
+            commentSection.style.display = commentSection.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Add comment
+        function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const commentText = input.value.trim();
+            
+            if (!commentText) return;
+            
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            const commentsContainer = commentsSection.querySelector('.space-y-3');
+            
+            // Get current user (if logged in) or use default
+            const currentUser = getCurrentUser();
+            const userInitials = currentUser ? currentUser.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'GU';
+            const userName = currentUser ? currentUser.name : 'Guest User';
+            const userHandle = currentUser ? `@${currentUser.name.toLowerCase().replace(' ', '_')}` : '@guest_user';
+            
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'flex items-start';
+            commentDiv.innerHTML = `
+                <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold mr-2">
+                    ${userInitials}
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm">
+                        <span class="font-semibold text-gray-900">${userName}</span>
+                        <span class="text-gray-700">${userHandle}</span>
+                        <span class="text-gray-600"> ${commentText}</span>
+                    </p>
+                    <div class="flex items-center mt-1 space-x-3 text-xs text-gray-500">
+                        <span>now</span>
+                        <button class="hover:text-gray-700">Like</button>
+                        <button class="hover:text-gray-700">Reply</button>
+                    </div>
+                </div>
+            `;
+            
+            commentsContainer.appendChild(commentDiv);
+            input.value = '';
+            
+            // Scroll to new comment
+            commentDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Get current user from session
+        function getCurrentUser() {
+            try {
+                const session = sessionStorage.getItem('cf_session') || localStorage.getItem('cf_session');
+                return session ? JSON.parse(session) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Allow Enter key to submit comment
+        document.addEventListener('DOMContentLoaded', function() {
+            const commentInputs = document.querySelectorAll('[id^="comment-input-"]');
+            commentInputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const postId = input.id.replace('comment-input-', '');
+                        addComment(postId);
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="scritp.js"></script>
+</body>
+</html>
+
